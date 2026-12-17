@@ -1,0 +1,13 @@
+{
+  "id": "iphone12promax",
+  "nomi": "iPhone 12 Pro Max",
+  "turkum": "Telefon",
+  "belgi": "256 GB",
+  "filial": 1,
+  "sotuvda": true,
+  "rasmlar": ["img/iphone12pm-2.jpg", "img/iphone12pm-1.jpg"],
+  "asosiy": [["xotira", "256 GB", "Xotira"], ["batareya", "91%", "Batareya"], ["region", "ZA/A", "Region"], ["sim", "+E-Sim", "SIM"]],
+  "xususiyatlar": [["Xotira", "256 GB"], ["Batareya", "91%"], ["Region", "ZA/A"], ["SIM", "Sim + E-Sim"], ["Komplekt", "Zaryadlovchi bilan"], ["Filial", "1-filial (ASR Mebel)"]],
+  "tolov": {"3": 1920000, "6": 1130000, "9": 820000, "12": 650000},
+  "naqd": null
+}
