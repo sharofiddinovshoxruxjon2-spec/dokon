@@ -307,7 +307,7 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('ope
 addEventListener('hashchange',route);
 (async()=>{try{const v='?v='+Date.now();const ids=await (await fetch('mahsulotlar.json'+v)).json();
  P=(await Promise.all(ids.map(id=>fetch(`mahsulotlar/${id}.json`+v).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean);
- const sp=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param;if(sp&&!location.hash&&P.some(x=>x.id===sp))history.replaceState(null,'','#'+sp);solo=P.some(x=>x.id===location.hash.slice(1));route()}
+ const sp=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param;if(sp&&P.some(x=>x.id===sp))history.replaceState(null,'',location.pathname+location.search+'#'+sp);solo=P.some(x=>x.id===location.hash.slice(1));route()}
  catch(e){app.innerHTML='<p style="color:var(--mut);text-align:center;margin:60px 0">Yuklab bo\'lmadi. Internetni tekshirib, qayta oching.</p>'}})();
 }
 </script>
