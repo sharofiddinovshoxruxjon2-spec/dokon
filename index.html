@@ -237,7 +237,7 @@ function item(p){
   ${p.rasmlar.length>1?`<button class="nv l" aria-label="Oldingi rasm">‹</button><button class="nv r" aria-label="Keyingi rasm">›</button><div class="dots" id="dots">${p.rasmlar.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
   ${sold?'<span class="soldtag">Sotildi</span>':(p.belgi?`<span class="newtag">★ ${esc(p.belgi)}</span>`:'')}</div>
  <section class="box"><div class="cat">${esc(p.turkum)}</div><h1>${esc(p.nomi)}</h1>${p.izoh?`<p class="sub">${esc(p.izoh)}</p>`:''}
-  <div class="two"><div><small>${esc(p.asosiy[0][2])}</small><b>${esc(p.asosiy[0][1])}</b></div><div class="pr"><small>Oyiga</small><b>${fmt(low(p)[1])} <span>so'mdan</span></b></div></div>
+  <div class="two"><div>${p.naqd?`<small>Narxi</small><b>${fmt(p.naqd)}</b>`:`<small>${esc(p.asosiy[0][2])}</small><b>${esc(p.asosiy[0][1])}</b>`}</div><div class="pr"><small>Oyiga</small><b>${fmt(low(p)[1])} <span>so'mdan</span></b></div></div>
   <div class="tiles">${p.asosiy.slice(0,4).map(([k,v,l])=>`<div>${svg(k)}<b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</div></section>
  <section class="box"><h2 class="h2">${svg('nasiya')}To'lov usuli</h2>
   <div class="seg"><button class="on" data-m="m">Muddatli to'lov</button><button data-m="n">Naqd</button></div>

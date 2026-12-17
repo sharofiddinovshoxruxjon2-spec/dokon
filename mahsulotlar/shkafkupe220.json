@@ -1,0 +1,64 @@
+{
+  "id": "shkafkupe220",
+  "nomi": "Shkaf kupe 220",
+  "turkum": "Mebel",
+  "belgi": "Yangi",
+  "filial": 2,
+  "sotuvda": true,
+  "izoh": "Oynali sirpanuvchi eshiklar · oltin rangli bezak",
+  "rasmlar": [
+    "img/shkaf220-1.jpg",
+    "img/shkaf220-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "220",
+      "Model"
+    ],
+    [
+      "kabina",
+      "Oynali",
+      "Eshik"
+    ],
+    [
+      "rang",
+      "Krem",
+      "Rangi"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Shkaf kupe 220"
+    ],
+    [
+      "Eshiklar",
+      "Sirpanuvchi, o'rtasi oynali"
+    ],
+    [
+      "Rangi",
+      "Krem, oltin rangli chiziqlar"
+    ],
+    [
+      "Naqd narxi",
+      "3 920 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1307000,
+    "6": 761000,
+    "9": 543000,
+    "12": 434000
+  },
+  "naqd": 3920000
+}
