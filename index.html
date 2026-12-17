@@ -59,8 +59,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sheet h3{margin:0 0 4px;font-size:19px;font-weight:900}
 .sheet p{margin:0 0 12px;color:var(--mut);font-size:14px}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:16px;background:var(--c2);border:1px solid var(--line);margin-bottom:8px;text-decoration:none;font-weight:700;min-height:56px;cursor:pointer;text-align:start}
-.opt b{font-weight:900;color:var(--y)}
+.opt b{font-weight:900;color:var(--y);white-space:nowrap;flex:none}
 .opt small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.rg-ic{width:64px;height:64px;border-radius:18px;margin:0 auto 10px;background:linear-gradient(135deg,var(--y),var(--y2));color:#111;display:flex;align-items:center;justify-content:center}.rg-ic svg{width:30px;height:30px}
+.fl{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:12px}
+.fl input{display:block;width:100%;margin-top:6px;min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:17px;font-weight:700;outline:none}
+.fl input:focus{border-color:var(--y)}
+.err{color:var(--red);font-weight:700;font-size:13px;margin:0 0 8px;min-height:1em}
+.ctr{justify-content:center;color:var(--y)}
+.sheet>div{max-height:92vh;overflow:auto}
 .x{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:none;font-weight:800;cursor:pointer;margin-top:4px}
 </style>
 <nav class="bar" id="bar" hidden><div class="wrap">
@@ -68,7 +75,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <button class="go" id="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Buyurtma berish</button>
 </div></nav>
 <div class="sheet" id="sheet" role="dialog" aria-label="Buyurtma"><div>
-  <h3>Buyurtma berish</h3><p id="shTxt"></p><div id="shOpts"></div>
+  <div id="shBody"></div>
   <button class="x" id="shX">Yopish</button>
 </div></div>
 
@@ -273,17 +280,50 @@ function item(p){
  pay();
  $('mapB').onclick=()=>open(b.map);
  $('order').onclick=()=>{if(sold)return;hap();
-  const v=pl.find(x=>x[0]===sel)[1],mon=(v*sel-pre)/sel;
-  const msg=mode==='n'?`Assalomu alaykum! "${p.nomi}" ni naqd pulga olmoqchiman. Narxi qancha?`:`Assalomu alaykum! "${p.nomi}" ni ${sel} oyga muddatli to'lovga olmoqchiman${pre?`, boshlang'ich to'lov ${fmt(pre)} so'm`:''}. Oyiga ${fmt(mon)} so'm.`;
-  $('shTxt').textContent=msg;
-  $('shOpts').innerHTML=`<button class="opt" data-tg="${b.tg}"><span>Telegramda yozish<small>${b.n} · @${b.tg}</small></span><b>›</b></button>`+[b].map(x=>`<a class="opt" href="tel:${x.tel}"><span>Qo'ng'iroq qilish<small>${x.n} · ${x.who}</small></span><b>${x.telT}</b></a>`).join('');
-  $('shOpts').querySelector('[data-tg]').onclick=e=>open(`https://t.me/${e.currentTarget.dataset.tg}?text=${encodeURIComponent(msg)}`);
-  $('sheet').classList.add('open')};
+  const v=mode==='n'?0:pl.find(x=>x[0]===sel)[1],mon=mode==='n'?0:(v*sel-pre)/sel;
+  const order={mode,sel,pre,mon,tot:v*sel};
+  let u=null;try{u=JSON.parse(localStorage.getItem('asr-user')||'null')}catch(e){}
+  u&&u.name&&u.phone?confirmOrder(p,b,order,u):register(p,b,order,u);
+ };
  const trk=$('trk'),n=p.rasmlar.length;
  if(n>1){const dots=[...$('dots').children],idx=()=>Math.round(trk.scrollLeft/trk.clientWidth),to=i=>trk.scrollTo({left:Math.max(0,Math.min(n-1,i))*trk.clientWidth,behavior:'smooth'});
   app.querySelector('.nv.l').onclick=()=>to(idx()-1);app.querySelector('.nv.r').onclick=()=>to(idx()+1);
   trk.addEventListener('scroll',()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true})}
  scrollTo(0,0);
+}
+
+const PH=s=>{let d=s.replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);d=d.slice(0,9);const g=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean);return '+998 '+g.join(' ')};
+const okPhone=s=>s.replace(/\D/g,'').length===12;
+function register(p,b,o,u){
+ const tgName=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user?[TG.initDataUnsafe.user.first_name,TG.initDataUnsafe.user.last_name].filter(Boolean).join(' '):'';
+ $('shBody').innerHTML=`<div class="rg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+ <h3 style="text-align:center">Ro'yxatdan o'tish</h3><p style="text-align:center">Bir marta ro'yxatdan o'ting — keyingi safar hech narsa yozish shart emas.</p>
+ <label class="fl">Ism va familiya<input id="rgN" autocomplete="name" value="${esc((u&&u.name)||tgName)}" placeholder="Ismingiz"></label>
+ <label class="fl">Telefon raqam<input id="rgP" inputmode="tel" autocomplete="tel" value="${esc((u&&u.phone)||'')}" placeholder="+998 __ ___ __ __"></label>
+ <p class="err" id="rgE" role="alert"></p>
+ ${TG&&TG.requestContact?`<button class="opt ctr" id="rgTg"><span>✈️ Telegram raqamini ulashish</span></button>`:''}
+ <button class="go" id="rgGo" style="width:100%;margin-top:4px">✓ Ro'yxatdan o'tish va davom etish</button>
+ <p class="note">Ma'lumotlaringiz faqat buyurtma uchun ishlatiladi.</p>`;
+ const P_=$('rgP');P_.oninput=()=>{P_.value=P_.value.replace(/\D/g,'')?PH(P_.value):''};if(P_.value)P_.value=PH(P_.value);
+ const t=$('rgTg');if(t)t.onclick=()=>{try{TG.requestContact((ok,r)=>{const c=r&&r.responseUnsafe&&r.responseUnsafe.contact;if(ok&&c&&c.phone_number){P_.value=PH(c.phone_number);if(!$('rgN').value&&c.first_name)$('rgN').value=[c.first_name,c.last_name].filter(Boolean).join(' ')}else if(ok){$('rgE').textContent="Raqam ulashildi, lekin bu yerga kelmadi — iltimos, qo'lda yozing."}})}catch(e){$('rgE').textContent="Raqamni qo'lda yozing."}};
+ $('rgGo').onclick=()=>{const n=$('rgN').value.trim(),ph=P_.value;
+  if(n.length<2){$('rgE').textContent='Ism va familiyani yozing.';$('rgN').focus();return}
+  if(!okPhone(ph)){$('rgE').textContent="Telefon raqamni to'liq yozing: +998 90 123 45 67";P_.focus();return}
+  const nu={name:n,phone:ph};try{localStorage.setItem('asr-user',JSON.stringify(nu))}catch(e){}confirmOrder(p,b,o,nu)};
+ $('sheet').classList.add('open');
+}
+function confirmOrder(p,b,o,u){
+ const rows=o.mode==='n'?[["To'lov","Naqd"]]:[["Muddat",o.sel+" oy"],["Boshlang'ich to'lov",fmt(o.pre)+" so'm"],["Oylik to'lov",fmt(o.mon)+" so'm"],["Jami",fmt(o.tot)+" so'm"]];
+ const msg=`🛍 Yangi buyurtma\n\n📱 Mahsulot: ${p.nomi}${p.belgi?' ('+p.belgi+')':''}\n`+rows.map(r=>`• ${r[0]}: ${r[1]}`).join('\n')+`\n\n👤 Ism: ${u.name}\n📞 Telefon: ${u.phone}\n📍 ${b.n}`;
+ $('shBody').innerHTML=`<h3>Buyurtmani tasdiqlang</h3><p>${esc(p.nomi)}</p>
+ <div class="rows" style="margin:0 0 12px">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div><span>Buyurtmachi</span><b>${esc(u.name)}<br>${esc(u.phone)}</b></div></div>
+ <button class="go" id="cfGo" style="width:100%">✈️ Buyurtmani yuborish</button>
+ <p class="note">Telegram'da ${b.who} (@${b.tg}) bilan chat ochiladi — xabar tayyor, faqat "Yuborish"ni bosing.</p>
+ <a class="opt" href="tel:${b.tel}" style="margin-top:10px"><span>Qo'ng'iroq qilish<small>${b.n} · ${b.who}</small></span><b>${b.telT}</b></a>
+ <button class="x" id="cfEd">Ism yoki raqamni o'zgartirish</button>`;
+ $('cfGo').onclick=()=>{hap();try{TG&&TG.HapticFeedback.notificationOccurred('success')}catch(e){}open(`https://t.me/${b.tg}?text=${encodeURIComponent(msg)}`)};
+ $('cfEd').onclick=()=>register(p,b,o,u);
+ $('sheet').classList.add('open');
 }
 function sched(n,m,pre){const d=new Date(),o=[];if(pre)o.push(`<li><span>Bugun · boshlang'ich</span><b>${fmt(pre)} so'm</b></li>`);
  for(let i=1;i<=n;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,Math.min(d.getDate(),28));o.push(`<li><span>${i}-oy · ${String(x.getDate()).padStart(2,'0')}.${String(x.getMonth()+1).padStart(2,'0')}.${x.getFullYear()}</span><b>${fmt(m)} so'm</b></li>`)}return o.join('')}
