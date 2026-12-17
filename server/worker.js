@@ -30,6 +30,48 @@ async function checkInit(initData, token) {
 
 const tg = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 
+// ===== Kanalga avtomatik post (navbat.json orqali) =====
+// GitHub'dagi navbat.json ga yangi mahsulot id qo'shilsa, server har daqiqada tekshiradi
+// va hali joylanmagan bo'lsa @ASRMEBELBAGDAD kanaliga bot nomidan joylaydi.
+const SITE = 'https://sharofiddinovshoxruxjon2-spec.github.io/dokon/';
+const CHANNEL = '@ASRMEBELBAGDAD';
+const FIL = {
+  1: { who: 'Elmurodjon', tel: '+998 33 236 08 08', tg: 'Elmurod0808', place: 'ASR Mebel', map: 'https://yandex.uz/navi/?ll=71.208707%2C40.459518&mode=whatshere&whatshere%5Bpoint%5D=71.204547%2C40.459154&whatshere%5Bzoom%5D=17&z=16' },
+  2: { who: 'Dastonjon', tel: '+998 90 634 08 08', tg: 'ASR0317', place: 'ASR Market', map: 'https://yandex.uz/maps/?ll=71.209398%2C40.462767&mode=whatshere&whatshere%5Bpoint%5D=71.209406%2C40.462726&whatshere%5Bzoom%5D=18&z=16' }
+};
+const ICON = { Telefon: '📱', Mebel: '🛋', Texnika: '🛵' };
+function caption(p) {
+  const f = FIL[p.filial] || FIL[1];
+  return [
+    `${ICON[p.turkum] || '🛍'} ${esc(p.nomi)}${p.belgi && p.turkum === 'Telefon' ? ' — ' + esc(p.belgi) : ''}`,
+    `📍 ${p.filial || 1}-filialda mavjud`, '',
+    `📞 ${f.tel} — ${f.who}`, `💬 @${f.tg}`, '',
+    '✅ Nasiya savdo — 12 oygacha', '',
+    `📍 Manzil: <a href="${esc(f.map)}">${f.place}</a>`,
+    `✈️ <a href="https://t.me/ASRMEBELBAGDAD">Telegram</a> | 📸 <a href="https://www.instagram.com/asrmebelbagdod">Instagram</a>`, '',
+    '🛋 @ASRMEBELBAGDAD'].join('\n');
+}
+async function runQueue(env) {
+  if (!env.BOT_TOKEN || !env.POSTS) return 'sozlanmagan';
+  const q = await fetch(SITE + 'navbat.json?t=' + Date.now(), { cf: { cacheTtl: 0 } }).then(r => r.ok ? r.json() : []).catch(() => []);
+  const done = [];
+  for (const item of q) {
+    const key = 'posted:' + item.id + ':' + (item.v || 1);
+    if (await env.POSTS.get(key)) continue;
+    const p = await fetch(SITE + 'mahsulotlar/' + item.id + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!p) continue;
+    await env.POSTS.put(key, 'jarayonda', { expirationTtl: 600 });
+    const r = await tg(env, 'sendPhoto', {
+      chat_id: CHANNEL, photo: SITE + (item.rasm || ('img/post-' + item.id + '.jpg')) + '?v=' + (item.v || 1),
+      caption: caption(p), parse_mode: 'HTML',
+      reply_markup: { inline_keyboard: [[{ text: "🛍 Do'konni ochish", url: SHOP + '?startapp=' + item.id }]] }
+    });
+    if (r.ok) { await env.POSTS.put(key, String(r.result.message_id)); done.push(item.id); }
+    else { await env.POSTS.delete(key); done.push(item.id + ' XATO: ' + r.description); }
+  }
+  return done.length ? done.join(', ') : 'yangi post yo\'q';
+}
+
 export default {
   async fetch(req, env) {
     env = { ...env, BOT_TOKEN: env.BOT_TOKEN || env.Tel };
@@ -80,6 +122,11 @@ export default {
       const r = await tg(env, 'setWebhook', { url: `${url.origin}/tg`, secret_token: env.HOOK_SECRET || 'asr', allowed_updates: ['message'] });
       return new Response(r.ok ? "✅ Bot ulandi. Endi botga /id deb yozing." : '❌ ' + r.description, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
+    if (url.pathname === '/navbat') return new Response(await runQueue(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     return new Response('ASR Mebel server ishlayapti ✅', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  },
+  async scheduled(ev, env, ctx) {
+    env = { ...env, BOT_TOKEN: env.BOT_TOKEN || env.Tel };
+    ctx.waitUntil(runQueue(env));
   }
 };
