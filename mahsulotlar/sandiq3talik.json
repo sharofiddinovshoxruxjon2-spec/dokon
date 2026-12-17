@@ -1,0 +1,64 @@
+{
+  "id": "sandiq3talik",
+  "nomi": "Sandiq 3 talik",
+  "turkum": "Mebel",
+  "belgi": "Yangi",
+  "filial": 2,
+  "sotuvda": true,
+  "izoh": "Uch qavatli, oltin rangli naqshli bezak",
+  "rasmlar": [
+    "img/sandiq3-1.jpg",
+    "img/sandiq3-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "3 talik",
+      "Turi"
+    ],
+    [
+      "kabina",
+      "Qulfli",
+      "Eshik"
+    ],
+    [
+      "rang",
+      "Krem",
+      "Rangi"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "Mebel sandiq 3 talik"
+    ],
+    [
+      "Eshiklar",
+      "Qulfli"
+    ],
+    [
+      "Bezak",
+      "Oltin rangli naqshlar"
+    ],
+    [
+      "Naqd narxi",
+      "3 500 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1166700,
+    "6": 679600,
+    "9": 485100,
+    "12": 387900
+  },
+  "naqd": 3500000
+}
