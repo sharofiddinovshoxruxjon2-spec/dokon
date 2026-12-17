@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <header class="top"><div class="wrap">
   <button class="ib hide" id="back" aria-label="Orqaga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="ttl"><b><i>ASR</i> MEBEL</b><small>mini ilova · Bag'dod</small></div>
+  <div class="ttl"></div>
   <button class="ib hide" id="shr" aria-label="Ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
   <button class="ib" id="fav" aria-label="Saqlanganlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 6.9 5c2 0 3.3 1.1 5.1 3 1.8-1.9 3.1-3 5.1-3 3.3 0 5.3 3.3 3.9 6.4C19 15.6 12 20 12 20z"/></svg></button>
 </div></header>
@@ -210,26 +210,15 @@ const plan=p=>Object.entries(p.tolov).map(([m,v])=>[+m,+v]).sort((a,b)=>a[0]-b[0
 const low=p=>plan(p).reduce((a,b)=>a[0]>b[0]?a:b);
 const app=$('app');
 
-function setTop(item){$('back').classList.toggle('hide',!item||solo);$('shr').classList.toggle('hide',!item);$('bar').hidden=!item;
- if(TG){try{item&&!solo?TG.BackButton.show():TG.BackButton.hide()}catch(e){}}}
+function setTop(item){$('back').classList.add('hide');$('shr').classList.toggle('hide',!item);$('bar').hidden=!item;
+ if(TG){try{TG.BackButton.hide()}catch(e){}}}
 
 function list(){
- cur=null;setTop(false);document.title='ASR Mebel — mini ilova';
- const cats=['Hammasi',...new Set(P.map(p=>p.turkum)),'Saqlanganlar'];
- const items=P.filter(p=>cat==='Hammasi'||(cat==='Saqlanganlar'?favs.includes(p.id):p.turkum===cat));
- app.innerHTML=`<section class="hero"><h1>Uy uchun hammasi — <i>nasiyaga</i></h1><p>Mebel, texnika va telefonlar. 12 oygacha bo'lib to'lang, yetkazish bepul.</p></section>
- <div class="cats" id="cats">${cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- <div class="grid">${items.length?items.map(p=>{const l=low(p);return `<a class="card ${p.sotuvda===false?'sold':''}" href="#${esc(p.id)}"><div class="im"><img src="${esc(p.rasmlar[0])}" alt="${esc(p.nomi)}" loading="lazy">${p.belgi?`<span class="bd">${esc(p.belgi)}</span>`:''}</div><div class="t"><small>${esc(p.turkum)}</small><b>${esc(p.nomi)}</b><em>${fmt(l[1])} <span>so'm/oy</span></em></div></a>`}).join(''):`<div class="empty">${cat==='Saqlanganlar'?"Saqlangan mahsulot yo'q. Mahsulot sahifasidagi ♡ ni bosing.":"Bu bo'limda hozircha mahsulot yo'q."}</div>`}</div>
- <h2 class="sec">Filiallarimiz</h2>
- ${Object.entries(B).map(([k,b])=>`<div class="br"><div><b>${b.n}</b><small>${b.who}: ${b.telT}</small></div><button data-map="${k}">Xarita</button></div>`).join('')}
- <div class="soc"><button data-u="https://t.me/ASRMEBELBAGDAD">Telegram kanal</button><button data-u="https://www.instagram.com/asrmebelbagdod">Instagram</button></div>`;
- $('cats').onclick=e=>{const t=e.target.closest('button');if(t){cat=t.dataset.c;hap();list()}};
- app.querySelectorAll('[data-map]').forEach(x=>x.onclick=()=>open(B[x.dataset.map].map));
+ cur=null;setTop(false);document.title='ASR Mebel';$('fav').classList.add('hide');
+ app.innerHTML=`<section class="hero" style="text-align:center;margin-top:40px"><h1><i>ASR</i> Mebel</h1><p>Mahsulotni ko'rish uchun kanaldagi postning "Do'konni ochish" tugmasini bosing.</p></section>
+ <div class="soc" style="margin-top:14px"><button data-u="https://t.me/ASRMEBELBAGDAD">Telegram kanal</button><button data-u="https://www.instagram.com/asrmebelbagdod">Instagram</button></div>`;
  app.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>open(x.dataset.u));
- $('fav').classList.toggle('on',cat==='Saqlanganlar');
- scrollTo(0,0);
 }
-
 function item(p){
  cur=p;setTop(true);document.title=p.nomi+' — ASR Mebel';
  const pl=plan(p),b=B[p.filial]||B[1],sold=p.sotuvda===false;
@@ -286,7 +275,7 @@ function item(p){
   const v=pl.find(x=>x[0]===sel)[1],mon=(v*sel-pre)/sel;
   const msg=mode==='n'?`Assalomu alaykum! "${p.nomi}" ni naqd pulga olmoqchiman. Narxi qancha?`:`Assalomu alaykum! "${p.nomi}" ni ${sel} oyga muddatli to'lovga olmoqchiman${pre?`, boshlang'ich to'lov ${fmt(pre)} so'm`:''}. Oyiga ${fmt(mon)} so'm.`;
   $('shTxt').textContent=msg;
-  $('shOpts').innerHTML=`<button class="opt" data-tg="${b.tg}"><span>Telegramda yozish<small>${b.n} · @${b.tg}</small></span><b>›</b></button>`+Object.values(B).map(x=>`<a class="opt" href="tel:${x.tel}"><span>Qo'ng'iroq qilish<small>${x.n} · ${x.who}</small></span><b>${x.telT}</b></a>`).join('');
+  $('shOpts').innerHTML=`<button class="opt" data-tg="${b.tg}"><span>Telegramda yozish<small>${b.n} · @${b.tg}</small></span><b>›</b></button>`+[b].map(x=>`<a class="opt" href="tel:${x.tel}"><span>Qo'ng'iroq qilish<small>${x.n} · ${x.who}</small></span><b>${x.telT}</b></a>`).join('');
   $('shOpts').querySelector('[data-tg]').onclick=e=>open(`https://t.me/${e.currentTarget.dataset.tg}?text=${encodeURIComponent(msg)}`);
   $('sheet').classList.add('open')};
  const trk=$('trk'),n=p.rasmlar.length;
@@ -300,7 +289,7 @@ function sched(n,m,pre){const d=new Date(),o=[];if(pre)o.push(`<li><span>Bugun �
 function route(){const id=location.hash.slice(1),p=P.find(x=>x.id===id);if(!p&&solo)solo=false;p?item(p):list()}
 $('back').onclick=()=>{location.hash=''};
 if(TG){try{TG.BackButton.onClick(()=>{location.hash=''})}catch(e){}}
-$('fav').onclick=()=>{hap();if(cur){const i=favs.indexOf(cur.id);i<0?favs.push(cur.id):favs.splice(i,1);saveF();$('fav').classList.toggle('on',i<0);toast(i<0?"Saqlandi":"Saqlanganlardan olindi")}else{cat=cat==='Saqlanganlar'?'Hammasi':'Saqlanganlar';list()}};
+$('fav').onclick=()=>{hap();if(cur){const i=favs.indexOf(cur.id);i<0?favs.push(cur.id):favs.splice(i,1);saveF();$('fav').classList.toggle('on',i<0);toast(i<0?"Saqlandi":"Saqlanganlardan olindi")}};
 $('shr').onclick=()=>{if(!cur)return;const l=low(cur);open('https://t.me/share/url?url='+encodeURIComponent('https://t.me/asrmebelbagdod_bot/dokon?startapp='+cur.id)+'&text='+encodeURIComponent(`${cur.nomi} — oyiga ${fmt(l[1])} so'mdan. ASR Mebel`))};
 $('shX').onclick=()=>$('sheet').classList.remove('open');
 $('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('open')};
