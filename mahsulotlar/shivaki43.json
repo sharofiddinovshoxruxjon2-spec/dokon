@@ -1,0 +1,80 @@
+{
+  "id": "shivaki43",
+  "nomi": "Shivaki S43NUCH900",
+  "turkum": "Texnika",
+  "belgi": "43\" 4K",
+  "filial": 2,
+  "sotuvda": true,
+  "izoh": "43 dyuym · 4K UHD · Smart TV",
+  "rasmlar": [
+    "img/shivaki43-1.jpg",
+    "img/shivaki43-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "43\"",
+      "Ekran"
+    ],
+    [
+      "region",
+      "4K UHD",
+      "Sifat"
+    ],
+    [
+      "sim",
+      "Android 11",
+      "Smart TV"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Shivaki S43NUCH900"
+    ],
+    [
+      "Ekran",
+      "43 dyuym"
+    ],
+    [
+      "Sifat",
+      "4K UHD (3840 × 2160)"
+    ],
+    [
+      "Smart TV",
+      "Android 11"
+    ],
+    [
+      "Aloqa",
+      "Wi-Fi va Bluetooth"
+    ],
+    [
+      "HDR",
+      "HDR10"
+    ],
+    [
+      "Ulagichlar",
+      "3 ta HDMI, 2 ta USB"
+    ],
+    [
+      "Naqd narxi",
+      "3 585 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1195000,
+    "6": 696100,
+    "9": 496900,
+    "12": 397300
+  },
+  "naqd": 3585000
+}
