@@ -205,6 +205,7 @@ const I={
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.model}</svg>`;
 const TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined)?Telegram.WebApp:null;
 if(TG){try{TG.ready();TG.expand();TG.setHeaderColor('#0b0b0d');TG.setBackgroundColor('#0b0b0d');TG.setBottomBarColor&&TG.setBottomBarColor('#0f0f12')}catch(e){}}
+const API=''; // Cloudflare server manzili shu yerga yoziladi
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');
@@ -318,10 +319,17 @@ function confirmOrder(p,b,o,u){
  $('shBody').innerHTML=`<h3>Buyurtmani tasdiqlang</h3><p>${esc(p.nomi)}</p>
  <div class="rows" style="margin:0 0 12px">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div><span>Buyurtmachi</span><b>${esc(u.name)}<br>${esc(u.phone)}</b></div></div>
  <button class="go" id="cfGo" style="width:100%">✈️ Buyurtmani yuborish</button>
- <p class="note">Telegram'da ${b.who} (@${b.tg}) bilan chat ochiladi — xabar tayyor, faqat "Yuborish"ni bosing.</p>
+ <p class="note" id="cfNote">${API?"Buyurtma to'g'ridan-to'g'ri do'konga boradi.":`Telegram'da ${b.who} (@${b.tg}) bilan chat ochiladi — xabar tayyor, faqat "Yuborish"ni bosing.`}</p>
  <a class="opt" href="tel:${b.tel}" style="margin-top:10px"><span>Qo'ng'iroq qilish<small>${b.n} · ${b.who}</small></span><b>${b.telT}</b></a>
  <button class="x" id="cfEd">Ism yoki raqamni o'zgartirish</button>`;
- $('cfGo').onclick=()=>{hap();try{TG&&TG.HapticFeedback.notificationOccurred('success')}catch(e){}open(`https://t.me/${b.tg}?text=${encodeURIComponent(msg)}`)};
+ $('cfGo').onclick=async()=>{hap();const btn=$('cfGo'),chat=()=>open(`https://t.me/${b.tg}?text=${encodeURIComponent(msg)}`);
+  if(!API||!TG||!TG.initData){chat();return}
+  btn.disabled=true;btn.textContent='Yuborilmoqda…';
+  try{const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,name:u.name,phone:u.phone,order:{product:p.nomi,badge:p.belgi,mode:o.mode,months:o.sel,pre:o.pre,monthly:Math.round(o.mon),total:o.tot,filial:b.n}})});
+   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
+   try{TG.HapticFeedback.notificationOccurred('success')}catch(e){}
+   $('shBody').innerHTML=`<div class="rg-ic" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="text-align:center">Buyurtma qabul qilindi!</h3><p style="text-align:center">${esc(b.who)} tez orada ${esc(u.phone)} raqamiga qo'ng'iroq qiladi.</p>`;
+  }catch(e){btn.disabled=false;btn.textContent='✈️ Buyurtmani yuborish';$('cfNote').textContent="Server javob bermadi — Telegram orqali yuboramiz.";chat()}};
  $('cfEd').onclick=()=>register(p,b,o,u);
  $('sheet').classList.add('open');
 }
