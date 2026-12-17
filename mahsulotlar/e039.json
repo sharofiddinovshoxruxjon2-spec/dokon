@@ -5,9 +5,61 @@
   "belgi": "Yangi",
   "filial": 1,
   "sotuvda": true,
-  "rasmlar": ["img/e039-1.jpg", "img/e039-2.jpg", "img/e039-3.jpg"],
-  "asosiy": [["model", "E-039", "Model"], ["kabina", "Yopiq", "Kabina"], ["yuk", "Savatli", "Orqada"], ["rang", "Yashil-oq", "Rangi"]],
-  "xususiyatlar": [["Model", "E-039"], ["Kabina", "Usti yopiq"], ["Orqada", "Yuk savati"], ["Rangi", "Yashil-oq"], ["Filial", "1-filial (ASR Mebel)"]],
-  "tolov": {"4": 3130000, "6": 2250000, "9": 1580000, "12": 1250000},
-  "naqd": null
+  "rasmlar": [
+    "img/e039-1.jpg",
+    "img/e039-2.jpg",
+    "img/e039-3.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "E-039",
+      "Model"
+    ],
+    [
+      "kabina",
+      "Yopiq",
+      "Kabina"
+    ],
+    [
+      "yuk",
+      "Savatli",
+      "Orqada"
+    ],
+    [
+      "rang",
+      "Yashil-oq",
+      "Rangi"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "E-039"
+    ],
+    [
+      "Kabina",
+      "Usti yopiq"
+    ],
+    [
+      "Orqada",
+      "Yuk savati"
+    ],
+    [
+      "Rangi",
+      "Yashil-oq"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "4": 3130000,
+    "6": 2250000,
+    "9": 1580000,
+    "12": 1250000
+  },
+  "naqd": null,
+  "izoh": "Yashil-oq"
 }
