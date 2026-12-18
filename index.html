@@ -205,7 +205,7 @@ const I={
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.model}</svg>`;
 const TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined)?Telegram.WebApp:null;
 if(TG){try{TG.ready();TG.expand();TG.setHeaderColor('#0b0b0d');TG.setBackgroundColor('#0b0b0d');TG.setBottomBarColor&&TG.setBottomBarColor('#0f0f12')}catch(e){}}
-const API=''; // Cloudflare server manzili shu yerga yoziladi
+const API='https://asr-buyurtma.sharofiddinovshoxruxjon2.workers.dev'; // Cloudflare server manzili shu yerga yoziladi
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');
@@ -328,7 +328,7 @@ function confirmOrder(p,b,o,u){
   try{const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,name:u.name,phone:u.phone,order:{product:p.nomi,badge:p.belgi,mode:o.mode,months:o.sel,pre:o.pre,monthly:Math.round(o.mon),total:o.tot,filial:b.n}})});
    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
    try{TG.HapticFeedback.notificationOccurred('success')}catch(e){}
-   $('shBody').innerHTML=`<div class="rg-ic" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="text-align:center">Buyurtma qabul qilindi!</h3><p style="text-align:center">${esc(b.who)} tez orada ${esc(u.phone)} raqamiga qo'ng'iroq qiladi.</p>`;
+   $('shBody').innerHTML=`<div class="rg-ic" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="text-align:center">Buyurtma qabul qilindi!</h3>${j.no?`<p style="text-align:center;font-size:20px;font-weight:800;color:var(--tx,#111);margin:6px 0">№ ${esc(j.no)}</p>`:''}<p style="text-align:center">${esc(b.who)} tez orada ${esc(u.phone)} raqamiga qo'ng'iroq qiladi.</p>`;
   }catch(e){btn.disabled=false;btn.textContent='✈️ Buyurtmani yuborish';$('cfNote').textContent="Server javob bermadi — Telegram orqali yuboramiz.";chat()}};
  $('cfEd').onclick=()=>register(p,b,o,u);
  $('sheet').classList.add('open');

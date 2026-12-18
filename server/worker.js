@@ -80,15 +80,21 @@ export default {
 
     // 1) Mini-ilovadan buyurtma
     if (url.pathname === '/order' && req.method === 'POST') {
-      if (!env.BOT_TOKEN || !env.ADMIN_CHAT_ID) return json({ ok: false, error: 'sozlanmagan' }, 503);
+      const chat = env.ADMIN_CHAT_ID || (env.POSTS && await env.POSTS.get('lit_chat'));
+      if (!env.BOT_TOKEN || !chat) return json({ ok: false, error: 'sozlanmagan' }, 503);
       let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
       const user = await checkInit(b.initData, env.BOT_TOKEN);
       if (!user) return json({ ok: false, error: 'tekshiruv' }, 401);
       const o = b.order || {};
       const name = String(b.name || '').slice(0, 80), phone = String(b.phone || '').slice(0, 30);
       if (name.length < 2 || phone.replace(/\D/g, '').length < 12) return json({ ok: false, error: 'malumot' }, 400);
+      // Buyurtma raqami: ASR-0001, ASR-0002 ...
+      let n = 1;
+      if (env.POSTS) { n = (+(await env.POSTS.get('order_n')) || 0) + 1; await env.POSTS.put('order_n', String(n)); }
+      const no = 'ASR-' + String(n).padStart(4, '0');
+      const now = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
       const lines = [
-        '🛍 <b>Yangi buyurtma</b>', '',
+        `🧾 <b>Buyurtma № ${no}</b>`, `🕒 ${now}`, '',
         `📱 <b>${esc(o.product)}</b>${o.badge ? ' (' + esc(o.badge) + ')' : ''}`,
         ...(o.mode === 'n' ? ["• To'lov: Naqd"] : [
           `• Muddat: <b>${+o.months || 0} oy</b>`,
@@ -98,11 +104,11 @@ export default {
         '', `👤 ${esc(name)}`, `📞 ${esc(phone)}`,
         user.username ? `✈️ @${esc(user.username)}` : `✈️ <a href="tg://user?id=${+user.id}">Telegram profili</a>`,
         `📍 ${esc(o.filial || '1-filial')}`];
-      const r = await tg(env, 'sendMessage', { chat_id: env.ADMIN_CHAT_ID, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
+      const r = await tg(env, 'sendMessage', { chat_id: chat, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
       if (!r.ok) return json({ ok: false, error: 'telegram' }, 502);
       // Mijozga tasdiq xabari (bot bilan chat ochiq bo'lsa)
-      await tg(env, 'sendMessage', { chat_id: user.id, text: `✅ Buyurtmangiz qabul qilindi!\n\n📱 ${o.product}\nTez orada siz bilan bog'lanamiz.\n\nASR Mebel` }).catch(() => {});
-      return json({ ok: true });
+      await tg(env, 'sendMessage', { chat_id: user.id, text: `✅ Buyurtmangiz qabul qilindi!\n\n🧾 Buyurtma raqami: ${no}\n📱 ${o.product}\nTez orada siz bilan bog'lanamiz.\n\nASR Mebel` }).catch(() => {});
+      return json({ ok: true, no });
     }
 
     // 2) Telegram bot xabarlari (webhook)
@@ -110,7 +116,11 @@ export default {
       if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (env.HOOK_SECRET || 'asr')) return new Response('no', { status: 403 });
       const u = await req.json().catch(() => ({})), m = u.message;
       if (m && m.text) {
-        if (m.text.startsWith('/id')) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `Bu chat raqami: ${m.chat.id}` });
+        if (m.text.startsWith('/lit') && m.chat.type !== 'private' && env.POSTS) {
+          await env.POSTS.put('lit_chat', String(m.chat.id));
+          await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `✅ Ulandi! Endi barcha buyurtmalar raqamlanib shu guruhga tushadi.\nGuruh: ${m.chat.title || m.chat.id}` });
+        }
+        else if (m.text.startsWith('/id')) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `Bu chat raqami: ${m.chat.id}` });
         else if (m.text.startsWith('/start')) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Assalomu alaykum! ASR Mebel do'koniga xush kelibsiz.\nMahsulotlar kanalda: @ASRMEBELBAGDAD", reply_markup: { inline_keyboard: [[{ text: "📢 Kanalni ochish", url: 'https://t.me/ASRMEBELBAGDAD' }]] } });
       }
       return new Response('ok');
