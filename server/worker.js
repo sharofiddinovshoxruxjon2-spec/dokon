@@ -74,7 +74,7 @@ async function runQueue(env) {
 
 export default {
   async fetch(req, env) {
-    env = { ...env, BOT_TOKEN: env.BOT_TOKEN || env.Tel };
+    env = { ...env, BOT_TOKEN: String(env.BOT_TOKEN || env.Tel || '').replace(/\s/g, '') };
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -106,6 +106,10 @@ export default {
         `📍 ${esc(o.filial || '1-filial')}`];
       const r = await tg(env, 'sendMessage', { chat_id: chat, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
       if (!r.ok) return json({ ok: false, error: 'telegram' }, 502);
+      // Filial egasiga ham yuborish (u botga havola orqali bir marta ulangan bo'lsa)
+      const fn = (String(o.filial || '').match(/\d/) || ['1'])[0];
+      const owner = env.POSTS && await env.POSTS.get('fil' + fn);
+      if (owner) await tg(env, 'sendMessage', { chat_id: owner, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }).catch(() => {});
       // Mijozga tasdiq xabari (bot bilan chat ochiq bo'lsa)
       await tg(env, 'sendMessage', { chat_id: user.id, text: `✅ Buyurtmangiz qabul qilindi!\n\n🧾 Buyurtma raqami: ${no}\n📱 ${o.product}\nTez orada siz bilan bog'lanamiz.\n\nASR Mebel` }).catch(() => {});
       return json({ ok: true, no });
@@ -120,6 +124,20 @@ export default {
           await env.POSTS.put('lit_chat', String(m.chat.id));
           await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `✅ Ulandi! Endi barcha buyurtmalar raqamlanib shu guruhga tushadi.\nGuruh: ${m.chat.title || m.chat.id}` });
         }
+        else if (/^\/start fil[12]$/.test(m.text) && m.chat.type === 'private' && env.POSTS) {
+          const k = 'fil' + m.text.slice(-1), old = await env.POSTS.get(k);
+          if (old && old !== String(m.chat.id)) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu filialga boshqa odam ulangan. Egasi guruhda /reset" + m.text.slice(-1) + " yozib bo'shatishi kerak." });
+          else {
+            await env.POSTS.put(k, String(m.chat.id));
+            await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `✅ Siz ${m.text.slice(-1)}-filial buyurtmalariga ulandingiz. Endi shu filialning har bir buyurtmasi sizga ham keladi.` });
+            const lit = await env.POSTS.get('lit_chat');
+            if (lit) await tg(env, 'sendMessage', { chat_id: lit, text: `ℹ️ ${m.text.slice(-1)}-filial buyurtmalariga ulandi: ${m.from.first_name || ''} ${m.from.username ? '@' + m.from.username : ''}` });
+          }
+        }
+        else if (/^\/reset[12]/.test(m.text) && env.POSTS && String(m.chat.id) === await env.POSTS.get('lit_chat')) {
+          await env.POSTS.delete('fil' + m.text[6]);
+          await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `${m.text[6]}-filial egasi bo'shatildi. Yangi egasi havolani bossin.` });
+        }
         else if (m.text.startsWith('/id')) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: `Bu chat raqami: ${m.chat.id}` });
         else if (m.text.startsWith('/start')) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Assalomu alaykum! ASR Mebel do'koniga xush kelibsiz.\nMahsulotlar kanalda: @ASRMEBELBAGDAD", reply_markup: { inline_keyboard: [[{ text: "📢 Kanalni ochish", url: 'https://t.me/ASRMEBELBAGDAD' }]] } });
       }
@@ -132,11 +150,12 @@ export default {
       const r = await tg(env, 'setWebhook', { url: `${url.origin}/tg`, secret_token: env.HOOK_SECRET || 'asr', allowed_updates: ['message'] });
       return new Response(r.ok ? "✅ Bot ulandi. Endi botga /id deb yozing." : '❌ ' + r.description, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
+    if (url.pathname === '/diag') { const t = env.BOT_TOKEN; return new Response('bot id: ' + t.split(':')[0] + ' | uzunlik: ' + t.length + ' | ikki nuqta: ' + (t.includes(':') ? 'bor' : "yo'q") + ' | KV: ' + (env.POSTS ? 'bor' : "yo'q"), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
     if (url.pathname === '/navbat') return new Response(await runQueue(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     return new Response('ASR Mebel server ishlayapti ✅', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   },
   async scheduled(ev, env, ctx) {
-    env = { ...env, BOT_TOKEN: env.BOT_TOKEN || env.Tel };
+    env = { ...env, BOT_TOKEN: String(env.BOT_TOKEN || env.Tel || '').replace(/\s/g, '') };
     ctx.waitUntil(runQueue(env));
   }
 };
