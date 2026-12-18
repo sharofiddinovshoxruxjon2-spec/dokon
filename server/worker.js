@@ -28,6 +28,17 @@ async function checkInit(initData, token) {
   try { return JSON.parse(p.get('user') || '{}'); } catch { return {}; }
 }
 
+// Token: BOT_TOKEN, lit, litlar yoki Tel — qaysi biri ishlasa o'sha olinadi
+let TOKEN_CACHE = '';
+async function pickToken(env) {
+  if (TOKEN_CACHE) return TOKEN_CACHE;
+  const list = [env.BOT_TOKEN, env.lit, env.litlar, env.Tel].map(t => String(t || '').replace(/\s/g, '')).filter(Boolean);
+  for (const t of list) {
+    const ok = await fetch(`https://api.telegram.org/bot${t}/getMe`).then(r => r.json()).then(j => j.ok).catch(() => false);
+    if (ok) return (TOKEN_CACHE = t);
+  }
+  return list[0] || '';
+}
 const tg = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 
 // ===== Kanalga avtomatik post (navbat.json orqali) =====
@@ -74,7 +85,7 @@ async function runQueue(env) {
 
 export default {
   async fetch(req, env) {
-    env = { ...env, BOT_TOKEN: String(env.BOT_TOKEN || env.Tel || '').replace(/\s/g, '') };
+    env = { ...env, BOT_TOKEN: await pickToken(env) };
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -155,7 +166,7 @@ export default {
     return new Response('ASR Mebel server ishlayapti ✅', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   },
   async scheduled(ev, env, ctx) {
-    env = { ...env, BOT_TOKEN: String(env.BOT_TOKEN || env.Tel || '').replace(/\s/g, '') };
+    env = { ...env, BOT_TOKEN: await pickToken(env) };
     ctx.waitUntil(runQueue(env));
   }
 };
