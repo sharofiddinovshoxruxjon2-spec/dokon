@@ -1,0 +1,64 @@
+{
+  "id": "artel18",
+  "nomi": "Artel Shahrisabz 18 Inverter",
+  "turkum": "Texnika",
+  "belgi": "18 Inverter",
+  "filial": 1,
+  "sotuvda": true,
+  "izoh": "Inverter · Ichki va tashqi blok · Pult bilan",
+  "rasmlar": [
+    "img/artel18-1.jpg",
+    "img/artel18-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "18",
+      "Model"
+    ],
+    [
+      "sim",
+      "Inverter",
+      "Turi"
+    ],
+    [
+      "region",
+      "Pult",
+      "Boshqaruv"
+    ],
+    [
+      "filial",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Artel Shahrisabz 18"
+    ],
+    [
+      "Turi",
+      "Inverter split konditsioner (ichki + tashqi blok)"
+    ],
+    [
+      "Boshqaruv",
+      "Masofadan pult"
+    ],
+    [
+      "Naqd narxi",
+      "7 854 000 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2618000,
+    "6": 1525000,
+    "9": 1089000,
+    "12": 870000
+  },
+  "naqd": 7854000
+}
