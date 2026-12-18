@@ -1,0 +1,64 @@
+{
+  "id": "shivakiemura12",
+  "nomi": "Shivaki Emura 12 konditsioner",
+  "turkum": "Texnika",
+  "belgi": "12",
+  "filial": 1,
+  "sotuvda": true,
+  "izoh": "Ichki va tashqi blok · Pult bilan",
+  "rasmlar": [
+    "img/shivakiemura12-1.jpg",
+    "img/shivakiemura12-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "Emura 12",
+      "Model"
+    ],
+    [
+      "sim",
+      "Ichki + tashqi",
+      "Blok"
+    ],
+    [
+      "region",
+      "Pult",
+      "Boshqaruv"
+    ],
+    [
+      "filial",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Shivaki Emura 12"
+    ],
+    [
+      "Turi",
+      "Split konditsioner (ichki + tashqi blok)"
+    ],
+    [
+      "Boshqaruv",
+      "Masofadan pult"
+    ],
+    [
+      "Naqd narxi",
+      "5 917 000 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1972000,
+    "6": 1149000,
+    "9": 820000,
+    "12": 656000
+  },
+  "naqd": 5917000
+}
