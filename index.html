@@ -327,8 +327,8 @@ function confirmOrder(p,b,o,u){
   btn.disabled=true;btn.textContent='Yuborilmoqda…';
   try{const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,name:u.name,phone:u.phone,order:{product:p.nomi,badge:p.belgi,mode:o.mode,months:o.sel,pre:o.pre,monthly:Math.round(o.mon),total:o.tot,filial:b.n}})});
    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
-   try{TG.HapticFeedback.notificationOccurred('success')}catch(e){}
-   $('shBody').innerHTML=`<div class="rg-ic" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="text-align:center">Buyurtma qabul qilindi!</h3>${j.no?`<p style="text-align:center;font-size:20px;font-weight:800;color:var(--tx,#111);margin:6px 0">№ ${esc(j.no)}</p>`:''}<p style="text-align:center">${esc(b.who)} tez orada ${esc(u.phone)} raqamiga qo'ng'iroq qiladi.</p>`;
+   try{TG.HapticFeedback.notificationOccurred('success')}catch(e){}setTimeout(()=>open(`https://t.me/${b.tg}?text=${encodeURIComponent('🧾 Buyurtma № '+(j.no||'')+'\n'+msg)}`),900);
+   $('shBody').innerHTML=`<div class="rg-ic" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="text-align:center">Buyurtma qabul qilindi!</h3>${j.no?`<p style="text-align:center;font-size:20px;font-weight:800;color:var(--tx,#111);margin:6px 0">№ ${esc(j.no)}</p>`:''}<p style="text-align:center">Hozir ${esc(b.who)} bilan chat ochiladi — "Yuborish"ni bosing. ${esc(b.who)} tez orada ${esc(u.phone)} raqamiga qo'ng'iroq qiladi.</p>`;
   }catch(e){btn.disabled=false;btn.textContent='✈️ Buyurtmani yuborish';$('cfNote').textContent="Server javob bermadi — Telegram orqali yuboramiz.";chat()}};
  $('cfEd').onclick=()=>register(p,b,o,u);
  $('sheet').classList.add('open');
