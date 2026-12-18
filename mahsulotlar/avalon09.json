@@ -1,0 +1,64 @@
+{
+  "id": "avalon09",
+  "nomi": "Avalon 09 konditsioner",
+  "turkum": "Texnika",
+  "belgi": "09",
+  "filial": 2,
+  "sotuvda": true,
+  "izoh": "Ichki va tashqi blok · Pult bilan",
+  "rasmlar": [
+    "img/avalon09-1.jpg",
+    "img/avalon09-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "09",
+      "Model"
+    ],
+    [
+      "sim",
+      "Ichki + tashqi",
+      "Blok"
+    ],
+    [
+      "region",
+      "Pult",
+      "Boshqaruv"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Avalon 09"
+    ],
+    [
+      "Turi",
+      "Split konditsioner (ichki + tashqi blok)"
+    ],
+    [
+      "Boshqaruv",
+      "Masofadan pult"
+    ],
+    [
+      "Naqd narxi",
+      "7 240 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2413000,
+    "6": 1406000,
+    "9": 1004000,
+    "12": 802000
+  },
+  "naqd": 7240000
+}
