@@ -1,0 +1,59 @@
+{
+  "id": "iphone14pro",
+  "nomi": "iPhone 14 Pro",
+  "turkum": "Telefon",
+  "belgi": "128 GB",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 7625000,
+  "izoh": "128 GB · Batareya 80%",
+  "rasmlar": [
+    "img/iphone14pro-1.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "128 GB",
+      "Xotira"
+    ],
+    [
+      "batareya",
+      "80%",
+      "Batareya"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 14 Pro"
+    ],
+    [
+      "Xotira",
+      "128 GB"
+    ],
+    [
+      "Batareya holati",
+      "80%"
+    ],
+    [
+      "Naqd narxi",
+      "6 554 167 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2542000,
+    "6": 1481000,
+    "9": 1057000,
+    "12": 845000
+  },
+  "naqd": 6554167
+}
