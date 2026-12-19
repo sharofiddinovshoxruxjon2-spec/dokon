@@ -59,7 +59,7 @@ function caption(p) {
     `📞 ${f.tel} — ${f.who}`, `💬 @${f.tg}`, '',
     '✅ Nasiya savdo — 12 oygacha', '',
     `📍 Manzil: <a href="${esc(f.map)}">${f.place}</a>`,
-    `✈️ <a href="https://t.me/ASRMEBELBAGDAD">Telegram</a> | 📸 <a href="https://www.instagram.com/asrmebelbagdod">Instagram</a>`, '',
+    `✈️ <a href="https://t.me/+QbpanK4f9L8xYTk6">Telegram</a> | 📸 <a href="https://www.instagram.com/asrmebelbagdod">Instagram</a>`, '',
     '🛋 @ASRMEBELBAGDAD'].join('\n');
 }
 async function runQueue(env) {
