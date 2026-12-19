@@ -1,13 +1,14 @@
-# ASR narx hisobi: yorliqdagi narx / 1.20 = naqd narx; muddatli: naqd * (1 + 2.75% * oy)
+# ASR narx hisobi: yorliqdagi narx = 3 oylik jami narx; naqd = yorliq / 1.20;
+# 6 oy +16.5%, 9 oy +24.75%, 12 oy +33% (yorliq narxiga); oylik = jami / oy (mingtagacha yaxlitlanadi)
 import json, math, sys
-FOIZ = {3: 8.25, 6: 16.5, 9: 24.75, 12: 33.0}
+FOIZ = {3: 0.0, 6: 16.5, 9: 24.75, 12: 33.0}
 fmt = lambda n: f"{n:,}".replace(',', ' ')
 def hisobla(p):
     if 'yorliq' not in p and p.get('naqd'): p['yorliq'] = p['naqd']
     if 'yorliq' not in p: return False
     naqd = round(p['yorliq'] / 1.20)
     p['naqd'] = naqd
-    p['tolov'] = {str(m): math.ceil(naqd * (1 + f/100) / m / 100) * 100 for m, f in FOIZ.items()}
+    p['tolov'] = {str(m): round(p['yorliq'] * (1 + f/100) / m / 1000) * 1000 for m, f in FOIZ.items()}
     for row in p.get('xususiyatlar', []):
         if row[0] == 'Naqd narxi': row[1] = fmt(naqd) + " so'm"
     return True
