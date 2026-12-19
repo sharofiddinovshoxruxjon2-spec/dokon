@@ -6,7 +6,7 @@ fmt = lambda n: f"{n:,}".replace(',', ' ')
 def hisobla(p):
     if 'yorliq' not in p and p.get('naqd'): p['yorliq'] = p['naqd']
     if 'yorliq' not in p: return False
-    naqd = round(p['yorliq'] / 1.20)
+    naqd = round(p['yorliq'] / 1.20) + 200000  # +200 ming: mijoz chegirma so'rasa tushib beriladi
     p['naqd'] = naqd
     p['tolov'] = {str(m): round(p['yorliq'] * (1 + f/100) / m / 1000) * 1000 for m, f in FOIZ.items()}
     for row in p.get('xususiyatlar', []):
