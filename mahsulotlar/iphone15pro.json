@@ -1,0 +1,64 @@
+{
+  "id": "iphone15pro",
+  "nomi": "iPhone 15 Pro",
+  "turkum": "Telefon",
+  "belgi": "256 GB",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 10523000,
+  "izoh": "256 GB · Batareya 90% · Bonus: steklo + chexol",
+  "rasmlar": [
+    "img/iphone15pro-a.jpg",
+    "img/iphone15pro-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "256 GB",
+      "Xotira"
+    ],
+    [
+      "batareya",
+      "90%",
+      "Batareya"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 15 Pro"
+    ],
+    [
+      "Xotira",
+      "256 GB"
+    ],
+    [
+      "Batareya holati",
+      "90%"
+    ],
+    [
+      "Bonus",
+      "Himoya oynasi (steklo) + chexol"
+    ],
+    [
+      "Naqd narxi",
+      "8 969 167 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 3508000,
+    "6": 2043000,
+    "9": 1459000,
+    "12": 1166000
+  },
+  "naqd": 8969167
+}
