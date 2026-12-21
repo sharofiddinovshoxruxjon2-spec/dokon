@@ -1,0 +1,61 @@
+{
+  "id": "royal50",
+  "nomi": "Royal suv isitgich 50 L",
+  "turkum": "Texnika",
+  "belgi": "50 L",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 1621400,
+  "yaxlit": 100,
+  "izoh": "50 litr · Ikki regulyatorli (harorat va quvvat)",
+  "rasmlar": [
+    "img/royal50-1.jpg",
+    "img/royal50-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "50 L",
+      "Hajmi"
+    ],
+    [
+      "sim",
+      "2 ta",
+      "Regulyator"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Royal R WH 1.5 50 White"
+    ],
+    [
+      "Hajmi",
+      "50 litr"
+    ],
+    [
+      "Boshqaruv",
+      "Ikki regulyator: harorat (TEMP) va quvvat (POWER)"
+    ],
+    [
+      "Naqd narxi",
+      "1 621 400 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 540500,
+    "6": 314800,
+    "9": 224700,
+    "12": 179700
+  },
+  "naqd": 1621400
+}
