@@ -1,0 +1,60 @@
+{
+  "id": "vesta75",
+  "nomi": "Vesta WMG75F kir yuvish mashinasi",
+  "turkum": "Texnika",
+  "belgi": "7,5 kg",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 1468800,
+  "yaxlit": 100,
+  "izoh": "Yarim avtomat · 7,5 kg · Ikki bo'limli (yuvish + siqish)",
+  "rasmlar": [
+    "img/vesta75-1.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "7,5 kg",
+      "Yuklama"
+    ],
+    [
+      "sim",
+      "Yarim avtomat",
+      "Turi"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Vesta WMG75F"
+    ],
+    [
+      "Turi",
+      "Yarim avtomat, ikki bo'limli"
+    ],
+    [
+      "Yuklama",
+      "7,5 kg"
+    ],
+    [
+      "Naqd narxi",
+      "1 468 800 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 489600,
+    "6": 285200,
+    "9": 203600,
+    "12": 162800
+  },
+  "naqd": 1468800
+}
