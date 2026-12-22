@@ -1,0 +1,65 @@
+{
+  "id": "lgf2v5",
+  "nomi": "LG F2V5HS5W kir yuvish mashinasi",
+  "turkum": "Texnika",
+  "belgi": "7 kg",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 6231500,
+  "yaxlit": 100,
+  "izoh": "Avtomat · 7 kg · ThinQ · Energiya klassi A",
+  "rasmlar": [
+    "img/lgf2v5-1.jpg",
+    "img/lgf2v5-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "7 kg",
+      "Yuklama"
+    ],
+    [
+      "sim",
+      "A",
+      "Energiya"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "LG F2V5HS5W"
+    ],
+    [
+      "Turi",
+      "Avtomat kir yuvish mashinasi"
+    ],
+    [
+      "Yuklama",
+      "7 kg"
+    ],
+    [
+      "Energiya klassi",
+      "A"
+    ],
+    [
+      "Naqd narxi",
+      "6 231 500 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2077200,
+    "6": 1209900,
+    "9": 863800,
+    "12": 690700
+  },
+  "naqd": 6231500
+}
