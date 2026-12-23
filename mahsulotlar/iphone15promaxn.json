@@ -1,0 +1,61 @@
+{
+  "id": "iphone15promaxn",
+  "nomi": "iPhone 15 Pro Max",
+  "turkum": "Telefon",
+  "belgi": "256 GB · Natural",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 11948800,
+  "izoh": "Natural Titanium · Batareya 90%",
+  "rasmlar": [
+    "img/iphone15promaxn-a.jpg",
+    "img/iphone15promaxn-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "rang",
+      "Natural",
+      "Rang"
+    ],
+    [
+      "batareya",
+      "90%",
+      "Batareya"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 15 Pro Max"
+    ],
+    [
+      "Rang",
+      "Natural Titanium"
+    ],
+    [
+      "Batareya holati",
+      "90%"
+    ],
+    [
+      "Naqd narxi",
+      "10 157 333 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 3982900,
+    "6": 2320100,
+    "9": 1656200,
+    "12": 1324300
+  },
+  "naqd": 10157333,
+  "yaxlit": 100
+}
