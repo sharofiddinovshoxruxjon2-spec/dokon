@@ -1,0 +1,61 @@
+{
+  "id": "iphone15promax",
+  "nomi": "iPhone 15 Pro Max",
+  "turkum": "Telefon",
+  "belgi": "256 GB · Blue",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 11797500,
+  "izoh": "256 GB · Blue Titanium",
+  "rasmlar": [
+    "img/iphone15promax-a.jpg",
+    "img/iphone15promax-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "256 GB",
+      "Xotira"
+    ],
+    [
+      "rang",
+      "Blue",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 15 Pro Max"
+    ],
+    [
+      "Xotira",
+      "256 GB"
+    ],
+    [
+      "Rang",
+      "Blue Titanium"
+    ],
+    [
+      "Naqd narxi",
+      "10 031 250 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 3932500,
+    "6": 2290700,
+    "9": 1635300,
+    "12": 1307600
+  },
+  "naqd": 10031250,
+  "yaxlit": 100
+}
