@@ -1,0 +1,69 @@
+{
+  "id": "rulls18",
+  "nomi": "Rulls Big Ben 18 konditsioner",
+  "turkum": "Texnika",
+  "belgi": "18",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 6037200,
+  "yaxlit": 100,
+  "izoh": "GMCC kompressor · R410 freon · ECO rejim · 3D havo oqimi",
+  "rasmlar": [
+    "img/rulls18-1.jpg",
+    "img/rulls18-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "18",
+      "Model"
+    ],
+    [
+      "sim",
+      "GMCC",
+      "Kompressor"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Rulls Big Ben 18"
+    ],
+    [
+      "Turi",
+      "Split konditsioner (ichki + tashqi blok)"
+    ],
+    [
+      "Kompressor",
+      "GMCC"
+    ],
+    [
+      "Freon",
+      "R410"
+    ],
+    [
+      "Rejimlar",
+      "ECO rejim, 3D havo oqimi"
+    ],
+    [
+      "Naqd narxi",
+      "5 231 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2012400,
+    "6": 1172200,
+    "9": 836800,
+    "12": 669100
+  },
+  "naqd": 5231000
+}
