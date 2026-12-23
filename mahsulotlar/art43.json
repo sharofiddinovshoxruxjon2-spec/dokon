@@ -1,0 +1,56 @@
+{
+  "id": "art43",
+  "nomi": "ART 43\" Smart TV televizor",
+  "turkum": "Texnika",
+  "belgi": "43\"",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 2828000,
+  "izoh": "ART 43 NHCH001 · 43 dyuym",
+  "rasmlar": [
+    "img/art43-1.jpg",
+    "img/art43-2.jpg"
+  ],
+  "asosiy": [
+    [
+      "model",
+      "43\"",
+      "Ekran"
+    ],
+    [
+      "sim",
+      "ART",
+      "Brend"
+    ],
+    [
+      "filial",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "ART 43 NHCH001"
+    ],
+    [
+      "Ekran",
+      "43 dyuym"
+    ],
+    [
+      "Naqd narxi",
+      "2 556 667 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 943000,
+    "6": 549000,
+    "9": 392000,
+    "12": 313000
+  },
+  "naqd": 2556667
+}
