@@ -1,0 +1,64 @@
+{
+  "id": "oshxona6",
+  "nomi": "Oshxona stol-stul 6 talik",
+  "turkum": "Mebel",
+  "belgi": "6 stul",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 5740000,
+  "izoh": "Yog'och stol + 6 ta yumshoq stul",
+  "rasmlar": [
+    "img/oshxona6-a.jpg",
+    "img/oshxona6-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "stul",
+      "6 ta",
+      "Stullar"
+    ],
+    [
+      "material",
+      "Yog'och",
+      "Material"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "Oshxona stol-stul to'plami"
+    ],
+    [
+      "Stullar",
+      "6 ta, qo'ltiqli, yumshoq"
+    ],
+    [
+      "Material",
+      "Yog'och, to'q jigarrang"
+    ],
+    [
+      "Mato",
+      "Kulrang"
+    ],
+    [
+      "Naqd narxi",
+      "4 983 333 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1913000,
+    "6": 1115000,
+    "9": 796000,
+    "12": 636000
+  },
+  "naqd": 4983333
+}
