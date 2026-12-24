@@ -1,0 +1,64 @@
+{
+  "id": "tvstand1m",
+  "nomi": "TV podstavka 1 m",
+  "turkum": "Mebel",
+  "belgi": "1 metr",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 715000,
+  "izoh": "Kronshteynli · qora shisha usti",
+  "rasmlar": [
+    "img/tvstand1m-a.jpg",
+    "img/tvstand1m-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "uzunlik",
+      "1 m",
+      "Uzunligi"
+    ],
+    [
+      "usti",
+      "Qora shisha",
+      "Usti"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "TV podstavka"
+    ],
+    [
+      "Uzunligi",
+      "1 metr"
+    ],
+    [
+      "Kronshteyn",
+      "Bor (TV osish uchun)"
+    ],
+    [
+      "Usti",
+      "Qora shisha"
+    ],
+    [
+      "Naqd narxi",
+      "795 833 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 238000,
+    "6": 139000,
+    "9": 99000,
+    "12": 79000
+  },
+  "naqd": 795833
+}
