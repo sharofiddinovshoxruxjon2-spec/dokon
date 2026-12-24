@@ -1,0 +1,64 @@
+{
+  "id": "tvstand120",
+  "nomi": "TV podstavka 1,20 m",
+  "turkum": "Mebel",
+  "belgi": "1,20 metr",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 1040000,
+  "izoh": "Kronshteynli · qora shisha · oq-qora",
+  "rasmlar": [
+    "img/tvstand120-a.jpg",
+    "img/tvstand120-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "uzunlik",
+      "1,20 m",
+      "Uzunligi"
+    ],
+    [
+      "rang",
+      "Oq-qora",
+      "Rangi"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "TV podstavka"
+    ],
+    [
+      "Uzunligi",
+      "1,20 metr"
+    ],
+    [
+      "Rangi",
+      "Oq korpus, qora shisha"
+    ],
+    [
+      "Kronshteyn",
+      "Bor (TV osish uchun)"
+    ],
+    [
+      "Naqd narxi",
+      "1 066 667 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 347000,
+    "6": 202000,
+    "9": 144000,
+    "12": 115000
+  },
+  "naqd": 1066667
+}
