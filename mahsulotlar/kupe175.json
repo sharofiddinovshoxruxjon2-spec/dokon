@@ -1,0 +1,68 @@
+{
+  "id": "kupe175",
+  "nomi": "Shkaf kupe 175 sm",
+  "turkum": "Mebel",
+  "belgi": "175 sm · oynali",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 3430000,
+  "izoh": "Surma eshikli · oynali · antresolli",
+  "rasmlar": [
+    "img/kupe175-a.jpg",
+    "img/kupe175-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "eni",
+      "175 sm",
+      "Eni"
+    ],
+    [
+      "eshik",
+      "Kupe",
+      "Eshik"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "Shkaf kupe"
+    ],
+    [
+      "Eni",
+      "175 sm"
+    ],
+    [
+      "Eshiklar",
+      "Surma (kupe), 1 tasi oynali"
+    ],
+    [
+      "Antresol",
+      "Bor"
+    ],
+    [
+      "Rangi",
+      "Och bej"
+    ],
+    [
+      "Naqd narxi",
+      "3 058 333 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1143000,
+    "6": 666000,
+    "9": 475000,
+    "12": 380000
+  },
+  "naqd": 3058333
+}
