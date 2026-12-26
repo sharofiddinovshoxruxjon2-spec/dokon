@@ -1,0 +1,61 @@
+{
+  "id": "s25ultra",
+  "nomi": "Samsung Galaxy S25 Ultra",
+  "turkum": "Telefon",
+  "belgi": "12/256 · Black",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 11646300,
+  "izoh": "12/256 GB · Black · S Pen",
+  "rasmlar": [
+    "img/s25ultra-a.jpg",
+    "img/s25ultra-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "12/256",
+      "Xotira"
+    ],
+    [
+      "rang",
+      "Qora",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Samsung Galaxy S25 Ultra"
+    ],
+    [
+      "Xotira",
+      "12 GB / 256 GB"
+    ],
+    [
+      "Rang",
+      "Black"
+    ],
+    [
+      "Naqd narxi",
+      "9 905 250 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 3882100,
+    "6": 2261300,
+    "9": 1614300,
+    "12": 1290800
+  },
+  "naqd": 9905250,
+  "yaxlit": 100
+}
