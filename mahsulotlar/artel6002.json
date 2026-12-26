@@ -1,0 +1,68 @@
+{
+  "id": "artel6002",
+  "nomi": "Artel ART-WM6002 S Pure",
+  "turkum": "Texnika",
+  "belgi": "Kir yuvish mashinasi · 6 kg",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 4575000,
+  "izoh": "6 kg · inverter motor · bug' bilan yuvish",
+  "rasmlar": [
+    "img/artel6002-a.jpg",
+    "img/artel6002-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "sigim",
+      "6 kg",
+      "Sig'imi"
+    ],
+    [
+      "motor",
+      "Inverter",
+      "Motor"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Artel ART-WM6002 S Pure"
+    ],
+    [
+      "Sig'imi",
+      "6 kg"
+    ],
+    [
+      "Siqish",
+      "1000 ayl/min"
+    ],
+    [
+      "Motor",
+      "BLDC inverter (10 yil kafolat)"
+    ],
+    [
+      "Qo'shimcha",
+      "Steam Wash, A+++"
+    ],
+    [
+      "Naqd narxi",
+      "4 012 500 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1525000,
+    "6": 888000,
+    "9": 634000,
+    "12": 507000
+  },
+  "naqd": 4012500
+}
