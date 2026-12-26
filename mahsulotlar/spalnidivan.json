@@ -1,0 +1,64 @@
+{
+  "id": "spalnidivan",
+  "nomi": "Spalni divan",
+  "turkum": "Mebel",
+  "belgi": "Yotoqqa ochiladi",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 2800000,
+  "izoh": "Ochiladigan · 3 ta yostiq · kulrang",
+  "rasmlar": [
+    "img/divan-a.jpg",
+    "img/divan-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "tur",
+      "Ochiladi",
+      "Turi"
+    ],
+    [
+      "rang",
+      "Kulrang",
+      "Rangi"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "Spalni divan (ochiladigan)"
+    ],
+    [
+      "Rangi",
+      "Kulrang mato"
+    ],
+    [
+      "Yostiqlar",
+      "3 ta"
+    ],
+    [
+      "Qo'ltiqlar",
+      "Lakli yog'och"
+    ],
+    [
+      "Naqd narxi",
+      "2 533 333 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 933000,
+    "6": 544000,
+    "9": 388000,
+    "12": 310000
+  },
+  "naqd": 2533333
+}
