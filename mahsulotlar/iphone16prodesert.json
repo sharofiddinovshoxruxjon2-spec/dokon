@@ -1,0 +1,52 @@
+{
+  "id": "iphone16prodesert",
+  "nomi": "iPhone 16 Pro",
+  "turkum": "Telefon",
+  "belgi": "Desert Titanium",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 12402500,
+  "izoh": "Desert Titanium",
+  "rasmlar": [
+    "img/iphone16prodesert-a.jpg",
+    "img/iphone16prodesert-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "rang",
+      "Desert",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 16 Pro"
+    ],
+    [
+      "Rang",
+      "Desert Titanium"
+    ],
+    [
+      "Naqd narxi",
+      "10 535 417 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 4134200,
+    "6": 2408200,
+    "9": 1719100,
+    "12": 1374600
+  },
+  "naqd": 10535417,
+  "yaxlit": 100
+}
