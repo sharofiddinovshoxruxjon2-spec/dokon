@@ -1,0 +1,64 @@
+{
+  "id": "aceri5",
+  "nomi": "Noutbuk Acer Core i5",
+  "turkum": "Texnika",
+  "belgi": "8/512 GB",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 8485000,
+  "izoh": "Intel Core i5 · 8 GB RAM · 512 GB SSD",
+  "rasmlar": [
+    "img/aceri5-a.jpg",
+    "img/aceri5-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "cpu",
+      "Core i5",
+      "Protsessor"
+    ],
+    [
+      "ram",
+      "8/512",
+      "Xotira"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Acer noutbuk"
+    ],
+    [
+      "Protsessor",
+      "Intel Core i5"
+    ],
+    [
+      "Operativ xotira",
+      "8 GB"
+    ],
+    [
+      "SSD",
+      "512 GB"
+    ],
+    [
+      "Naqd narxi",
+      "7 270 833 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2828000,
+    "6": 1648000,
+    "9": 1176000,
+    "12": 940000
+  },
+  "naqd": 7270833
+}
