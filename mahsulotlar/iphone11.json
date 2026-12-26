@@ -1,0 +1,61 @@
+{
+  "id": "iphone11",
+  "nomi": "iPhone 11",
+  "turkum": "Telefon",
+  "belgi": "64 GB · Qora",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 3478800,
+  "izoh": "64 GB · Qora",
+  "rasmlar": [
+    "img/iphone11-a.jpg",
+    "img/iphone11-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "64 GB",
+      "Xotira"
+    ],
+    [
+      "rang",
+      "Qora",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 11"
+    ],
+    [
+      "Xotira",
+      "64 GB"
+    ],
+    [
+      "Rang",
+      "Qora"
+    ],
+    [
+      "Naqd narxi",
+      "3 099 000 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1159600,
+    "6": 675500,
+    "9": 482200,
+    "12": 385600
+  },
+  "naqd": 3099000,
+  "yaxlit": 100
+}
