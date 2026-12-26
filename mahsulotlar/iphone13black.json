@@ -1,0 +1,61 @@
+{
+  "id": "iphone13black",
+  "nomi": "iPhone 13",
+  "turkum": "Telefon",
+  "belgi": "128 GB · Black",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 5142500,
+  "izoh": "128 GB · Midnight (qora)",
+  "rasmlar": [
+    "img/iphone13black-a.jpg",
+    "img/iphone13black-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "xotira",
+      "128 GB",
+      "Xotira"
+    ],
+    [
+      "rang",
+      "Qora",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 13"
+    ],
+    [
+      "Xotira",
+      "128 GB"
+    ],
+    [
+      "Rang",
+      "Qora (Midnight)"
+    ],
+    [
+      "Naqd narxi",
+      "4 485 417 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1714200,
+    "6": 998500,
+    "9": 712800,
+    "12": 570000
+  },
+  "naqd": 4485417,
+  "yaxlit": 100
+}
