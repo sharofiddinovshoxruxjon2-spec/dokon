@@ -1,0 +1,68 @@
+{
+  "id": "milagro01k",
+  "nomi": "Artel Grand Milagro 01-K",
+  "turkum": "Texnika",
+  "belgi": "Gaz plita · kulrang",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 3318000,
+  "izoh": "3 gaz + 1 elektr konforka · duxovka 300°C",
+  "rasmlar": [
+    "img/milagro01k-a.jpg",
+    "img/milagro01k-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "konforka",
+      "3+1",
+      "Konforka"
+    ],
+    [
+      "duxovka",
+      "300°C",
+      "Duxovka"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Artel Grand Milagro 01-K"
+    ],
+    [
+      "Konforkalar",
+      "3 ta gaz + 1 ta elektr"
+    ],
+    [
+      "Duxovka",
+      "300°C gacha"
+    ],
+    [
+      "Qo'shimcha",
+      "Gaz-kontrol, elektr yoqgich"
+    ],
+    [
+      "Rangi",
+      "Kulrang"
+    ],
+    [
+      "Naqd narxi",
+      "2 965 000 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1106000,
+    "6": 644000,
+    "9": 460000,
+    "12": 368000
+  },
+  "naqd": 2965000
+}
