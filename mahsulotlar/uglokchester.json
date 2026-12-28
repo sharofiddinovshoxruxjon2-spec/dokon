@@ -1,0 +1,60 @@
+{
+  "id": "uglokchester",
+  "nomi": "Uglok Chester (oq)",
+  "turkum": "Mebel",
+  "belgi": "Burchak divan + stol",
+  "filial": 1,
+  "sotuvda": true,
+  "yorliq": 5800000,
+  "izoh": "Chester uslubida · stol va 2 ta puf bilan",
+  "rasmlar": [
+    "img/uglokchester-a.jpg",
+    "img/uglokchester-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "tur",
+      "Burchak",
+      "Turi"
+    ],
+    [
+      "rang",
+      "Oq / krem",
+      "Rangi"
+    ],
+    [
+      "region",
+      "1-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Nomi",
+      "Uglok Chester"
+    ],
+    [
+      "Rangi",
+      "Oq-krem, oltin bezakli"
+    ],
+    [
+      "To'plam",
+      "Burchak divan, marmar ko'rinishli stol, 2 ta puf"
+    ],
+    [
+      "Naqd narxi",
+      "5 033 333 so'm"
+    ],
+    [
+      "Filial",
+      "1-filial · Elmurodjon"
+    ]
+  ],
+  "tolov": {
+    "3": 1933000,
+    "6": 1126000,
+    "9": 804000,
+    "12": 643000
+  },
+  "naqd": 5033333
+}
