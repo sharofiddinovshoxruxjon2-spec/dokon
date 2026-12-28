@@ -1,0 +1,65 @@
+{
+  "id": "shivaki5510",
+  "nomi": "Shivaki kuler 5510",
+  "turkum": "Texnika",
+  "belgi": "Suv kuleri · qora",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 2421900,
+  "izoh": "Issiq / oddiy / sovuq suv · bolalar qulfi",
+  "rasmlar": [
+    "img/shivaki5510-a.jpg",
+    "img/shivaki5510-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "kran",
+      "3 ta",
+      "Kranlar"
+    ],
+    [
+      "qulf",
+      "Bor",
+      "Bolalar qulfi"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Shivaki 5510"
+    ],
+    [
+      "Kranlar",
+      "Issiq, oddiy, sovuq"
+    ],
+    [
+      "Bolalar qulfi",
+      "Bor"
+    ],
+    [
+      "Rangi",
+      "Qora"
+    ],
+    [
+      "Naqd narxi",
+      "2 218 250 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 807300,
+    "6": 470300,
+    "9": 335700,
+    "12": 268400
+  },
+  "naqd": 2218250,
+  "yaxlit": 100
+}
