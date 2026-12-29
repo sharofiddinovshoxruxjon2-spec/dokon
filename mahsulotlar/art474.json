@@ -1,0 +1,65 @@
+{
+  "id": "art474",
+  "nomi": "Artel ART 474 vitrina muzlatgich",
+  "turkum": "Texnika",
+  "belgi": "Vitrinali · 1 eshik",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 6343800,
+  "izoh": "Shisha eshikli vitrina · 5 ta polka · do'kon uchun",
+  "rasmlar": [
+    "img/art474-a.jpg",
+    "img/art474-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "tur",
+      "Vitrina",
+      "Turi"
+    ],
+    [
+      "polka",
+      "5 ta",
+      "Polkalar"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "Artel ART 474"
+    ],
+    [
+      "Turi",
+      "Vitrinali muzlatgich (shisha eshik)"
+    ],
+    [
+      "Polkalar",
+      "5 ta"
+    ],
+    [
+      "Qo'shimcha",
+      "Yoritgichli reklama paneli, qulf"
+    ],
+    [
+      "Naqd narxi",
+      "5 486 500 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 2114600,
+    "6": 1231800,
+    "9": 879300,
+    "12": 703100
+  },
+  "naqd": 5486500,
+  "yaxlit": 100
+}
