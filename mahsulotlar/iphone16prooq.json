@@ -1,0 +1,52 @@
+{
+  "id": "iphone16prooq",
+  "nomi": "iPhone 16 Pro",
+  "turkum": "Telefon",
+  "belgi": "Oq (White)",
+  "filial": 2,
+  "sotuvda": true,
+  "yorliq": 11948800,
+  "izoh": "Oq rang",
+  "rasmlar": [
+    "img/iphone16prooq-a.jpg",
+    "img/iphone16prooq-b.jpg"
+  ],
+  "asosiy": [
+    [
+      "rang",
+      "Oq",
+      "Rang"
+    ],
+    [
+      "region",
+      "2-filial",
+      "Filial"
+    ]
+  ],
+  "xususiyatlar": [
+    [
+      "Model",
+      "iPhone 16 Pro"
+    ],
+    [
+      "Rang",
+      "Oq"
+    ],
+    [
+      "Naqd narxi",
+      "10 157 333 so'm"
+    ],
+    [
+      "Filial",
+      "2-filial · Dastonjon"
+    ]
+  ],
+  "tolov": {
+    "3": 3982900,
+    "6": 2320100,
+    "9": 1656200,
+    "12": 1324300
+  },
+  "naqd": 10157333,
+  "yaxlit": 100
+}
